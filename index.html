@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ДИМА.EXE (демо)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=Jura:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ЭКРАН ВХОДА -->
+<section class="screen active" id="screen-login">
+  <div class="bg-word bg-word-top">дима</div>
+  <div class="bg-word bg-word-bottom">28</div>
+
+  <header class="topbar">
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <div class="login-content">
+    <h1 class="logo">ДИМА.EXE</h1>
+    <p class="version">version 2027.0</p>
+    <p class="status">system online</p>
+
+    <p class="lock-text" id="lockText">
+      год почти закончен. система заблокирована.<br>докажите, что вы тот самый Дима
+    </p>
+
+    <button class="btn-enter active" id="enterBtn">Это я</button>
+
+    <p class="demo-note">демо · герой вымышлен</p>
+
+    <div class="loading-block" id="loadingBlock">
+      <div class="loading-pill"><span id="loadText">считаем выпитый кофе</span>...<span id="loadPercent">0%</span></div>
+      <p class="welcome" id="welcomeText">Welcome !</p>
+    </div>
+  </div>
+</section>
+
+<!-- ЭКРАН ДОСЬЕ -->
+<section class="screen" id="screen-dossier">
+  <header class="topbar">
+    <span class="topbar-left">02/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <h2 class="screen-title">Досье</h2>
+
+  <div class="portrait-wrap">
+    <img src="img/portrait.jpg" alt="Дима" class="portrait">
+  </div>
+
+  <div class="dossier-content">
+    <div class="dossier-right">
+<div class="stat" data-delay="0"><div class="stat-label">Имя</div><div class="stat-value">Дима</div></div>
+<div class="stat" data-delay="1"><div class="stat-label">Возраст</div><div class="stat-value">28</div></div>
+<div class="stat" data-delay="2"><div class="stat-label">Глаза</div><div class="stat-value">Замечают, когда другу плохо</div></div>
+<div class="stat" data-delay="3"><div class="stat-label">Рост</div><div class="stat-value">Хватает, чтобы достать верхнюю полку</div></div>
+<div class="stat" data-delay="4"><div class="stat-label">Суперсила</div><div class="stat-value">Спокойствие, когда все паникуют</div></div>
+<div class="stat" data-delay="5"><div class="stat-label">Слабость</div><div class="stat-value">Хорошая музыка и долгие разговоры</div></div>
+</div>
+<div class="dossier-bottom">
+<div class="stat stat-wide" data-delay="6"><div class="stat-label">Образование</div><div class="stat-value">Постоянно учится<br>чему-то новому</div></div>
+<div class="stat stat-wide" data-delay="7"><div class="stat-label">Открытых вкладок</div><div class="stat-value">63</div></div>
+<div class="stat stat-wide" data-delay="8"><div class="stat-label">Семейное положение</div><div class="stat-value">[ данных не обнаружено ]</div></div>
+<div class="stat stat-wide" data-delay="9"><div class="stat-label">Дети</div><div class="stat-value">Пока только планы</div></div>
+<div class="stat stat-wide" data-delay="10"><div class="stat-label">Статус 2026 года</div><div class="stat-value">Справился и стал сильнее</div></div>
+</div>
+
+    <div class="dossier-status">
+      <div class="stat-label">Статус досье</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="dossierProgress"></div>
+      </div>
+      <div class="progress-label" id="dossierProgressLabel">Подтверждено</div>
+    </div>
+  </div>
+
+  <button class="btn-continue" id="btnContinueDossier">Продолжить</button>
+</section>
+
+<!-- ЭКРАН ДИАГНОСТИКА — СТАРТ -->
+<section class="screen" id="screen-diag-start">
+  <header class="topbar">
+    <span class="topbar-left">03/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <h2 class="screen-title">Диагностика</h2>
+
+  <div class="diag-intro">
+    <div class="diag-block">
+      <div class="stat-label">Персонаж</div>
+      <div class="stat-value">Дима</div>
+    </div>
+
+    <div class="diag-block diag-block-goal">
+      <div class="stat-label">Цель</div>
+      <div class="stat-value">Определить<br>уровень знания<br>персонажа</div>
+    </div>
+  </div>
+
+  <button class="btn-launch" id="btnLaunchDiag">Запустить →</button>
+</section>
+
+<!-- ЭКРАН СОПОСТАВЛЕНИЕ ПАР -->
+<section class="screen" id="screen-diag-pairs">
+  <header class="topbar">
+    <span class="topbar-left">03/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <h2 class="screen-title">Диагностика</h2>
+
+  <div class="pairs-question">
+    <div class="pairs-question-label">Несколько вопросов. Вы знаете персонажа?</div>
+    <div class="pairs-progress">
+      <div class="pairs-progress-fill" id="pairsProgress"></div>
+    </div>
+  </div>
+
+  <div class="pairs-hint">Сопоставьте пары, соответствующие субъекту</div>
+
+  <div class="pairs-area" id="pairsArea">
+    <svg class="pairs-svg" id="pairsSvg"></svg>
+
+    <div class="pairs-col pairs-col-left" id="pairsLeft">
+<div class="pair-item" data-key="lucky">Любимое число</div>
+<div class="pair-item" data-key="coffee">Чашек кофе в день</div>
+<div class="pair-item" data-key="alarm">Будильников по утрам</div>
+<div class="pair-item" data-key="movie">Раз пересмотрен любимый фильм</div>
+<div class="pair-item" data-key="age">Достигнутый возраст</div>
+<div class="pair-item" data-key="tabs">Открытых вкладок</div>
+</div>
+<div class="pairs-col pairs-col-right" id="pairsRight">
+<div class="pair-item pair-item-num" data-value="9">9</div>
+<div class="pair-item pair-item-num" data-value="63">63</div>
+<div class="pair-item pair-item-num" data-value="4">4</div>
+<div class="pair-item pair-item-num" data-value="28">28</div>
+<div class="pair-item pair-item-num" data-value="11">11</div>
+<div class="pair-item pair-item-num" data-value="8">8</div>
+</div>
+</div>
+
+  <div class="pairs-status" id="pairsStatus"></div>
+
+  <button class="btn-continue" id="btnContinuePairs">Продолжить →</button>
+</section>
+
+<!-- ЭКРАН УЯЗВИМОСТЬ -->
+<section class="screen" id="screen-vuln">
+  <header class="topbar">
+    <span class="topbar-left">03/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <h2 class="screen-title">Диагностика</h2>
+
+  <div class="pairs-question">
+    <div class="pairs-question-label">Несколько вопросов. Вы знаете персонажа?</div>
+    <div class="pairs-progress">
+      <div class="pairs-progress-fill" id="vulnProgress"></div>
+    </div>
+  </div>
+
+  <div class="vuln-heading">Обнаружение уязвимости</div>
+  <div class="vuln-hint">Определите, какой объект наиболее опасен для персонажа</div>
+
+  <div class="vuln-grid">
+<div class="vuln-card" data-key="cup"><img src="img/cup.svg" alt="Кофе кончился"></div>
+<div class="vuln-card" data-key="call"><img src="img/call.svg" alt="Звонок без предупреждения"></div>
+<div class="vuln-card" data-key="talk"><img src="img/talk.svg" alt="Надо поговорить"></div>
+<div class="vuln-card" data-key="battery"><img src="img/battery.svg" alt="Три процента"></div>
+<div class="vuln-card vuln-wide" data-key="all"><img src="img/all.svg" alt="Всё сразу"></div>
+</div>
+
+  <div class="vuln-status" id="vulnStatus"></div>
+
+  <button class="btn-continue" id="btnContinueVuln">Продолжить →</button>
+</section>
+
+<!-- ЭКРАН АСТРОНОМИЧЕСКАЯ СОВМЕСТИМОСТЬ -->
+<section class="screen" id="screen-astro">
+  <header class="topbar">
+    <span class="topbar-left">03/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <h2 class="screen-title">Диагностика</h2>
+
+  <div class="astro-question">
+    <div class="astro-question-label">Насколько хорошо Вы знаете персонажа?</div>
+    <div class="pairs-progress">
+      <div class="pairs-progress-fill" id="astroProgress"></div>
+    </div>
+  </div>
+
+  <div class="astro-heading">Астрономическая<br>совместимость</div>
+  <div class="astro-hint" id="astroHint">Соедините точки<br>в правильном порядке</div>
+
+  <div class="astro-stage">
+    <div class="astro-figures">
+      <div class="astro-figure" id="astroFigure1">
+        <svg class="astro-svg" id="astroSvg1"></svg>
+        <div class="astro-star" data-index="0"></div>
+        <div class="astro-star" data-index="1"></div>
+        <div class="astro-star" data-index="2"></div>
+        <div class="astro-star" data-index="3"></div>
+        <div class="astro-star" data-index="4"></div>
+      </div>
+
+      <div class="astro-figure astro-figure-clone" id="astroFigure2">
+        <svg class="astro-svg" id="astroSvg2"></svg>
+        <div class="astro-star" data-index="0"></div>
+        <div class="astro-star" data-index="1"></div>
+        <div class="astro-star" data-index="2"></div>
+        <div class="astro-star" data-index="3"></div>
+        <div class="astro-star" data-index="4"></div>
+      </div>
+    </div>
+
+    <div class="astro-result" id="astroResult"></div>
+    <div class="astro-name" id="astroName"></div>
+  </div>
+
+  <button class="btn-continue" id="btnContinueAstro">Продолжить →</button>
+</section>
+
+<!-- ЭКРАН ПОВЕДЕНЧЕСКИЕ ПАТТЕРНЫ -->
+<section class="screen" id="screen-quiz">
+  <header class="topbar">
+    <span class="topbar-left">03/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <h2 class="screen-title">Диагностика</h2>
+
+  <div class="quiz-question-bar">
+    <div class="quiz-question-label">Насколько хорошо Вы знаете персонажа?</div>
+    <div class="pairs-progress">
+      <div class="pairs-progress-fill" id="quizProgress"></div>
+    </div>
+  </div>
+
+  <div class="quiz-heading">Поведенческие<br>паттерны</div>
+  <div class="quiz-hint">Определите, как персонаж<br>реагирует на различные ситуации</div>
+
+  <div class="quiz-body">
+    <div class="quiz-question" id="quizQuestionText"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-result" id="quizResult"></div>
+  </div>
+</section>
+
+<!-- ЭКРАН ФИНАЛ ДИАГНОСТИКИ -->
+<section class="screen" id="screen-diag-end">
+  <header class="topbar">
+    <span class="topbar-left">03/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <h2 class="screen-title">Диагностика<br>завершена</h2>
+
+  <div class="diag-end-content">
+    <div class="diag-end-block" data-delay="0">
+      <div class="diag-end-label">Результаты обработаны.</div>
+      <div class="diag-end-row">
+        <span>Совпадений:</span>
+        <span id="diagEndMatch">0%</span>
+      </div>
+      <div class="diag-end-row">
+        <span>Отклонений:</span>
+        <span id="diagEndDeviation">0%</span>
+      </div>
+      <div class="diag-end-row">
+        <span>Необъяснимых явлений:</span>
+        <span id="diagEndMystery">0</span>
+      </div>
+    </div>
+
+    <div class="diag-end-block" data-delay="1">
+      <div class="diag-end-row diag-end-row-bold">
+        <span>Объект:</span>
+        <span>Дима</span>
+      </div>
+    </div>
+
+    <div class="diag-end-block" data-delay="2">
+      <div class="diag-end-label">Характеристики:</div>
+      <div class="diag-end-row">
+        <span>Чувство юмора</span>
+        <span>опасно высокое</span>
+      </div>
+      <div class="diag-end-row">
+        <span>Надёжность</span>
+        <span>проверена</span>
+      </div>
+      <div class="diag-end-row">
+        <span>Доброта</span>
+        <span>настоящая</span>
+      </div>
+      <div class="diag-end-row">
+        <span>Заменяемость</span>
+        <span>невозможна</span>
+      </div>
+    </div>
+
+    <div class="diag-end-block" data-delay="3">
+      <div class="diag-end-label">Статус:</div>
+      <div class="diag-end-value">Не поддаётся полной<br>классификации</div>
+    </div>
+
+    <div class="diag-end-block" data-delay="4">
+      <div class="diag-end-label">Дополнительный анализ:</div>
+      <div class="diag-end-value">Не требуется</div>
+    </div>
+
+    <div class="diag-end-mystery" id="diagEndMysteryText">
+      Система не может объяснить<br>полученный результат
+    </div>
+  </div>
+
+  <button class="btn-continue" id="btnContinueDiagEnd">Продолжить →</button>
+</section>
+
+<!-- ЭКРАН 23 ВЕЩИ -->
+<section class="screen" id="screen-23things">
+  <header class="topbar">
+    <span class="topbar-left">04/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <div class="things-header">
+    <h2 class="things-title">12 вещей<br>за 12 месяцев,</h2>
+    <p class="things-subtitle">за которые я тебя ценю</p>
+    <div class="things-divider"></div>
+  </div>
+
+  <div class="things-list" id="thingsList"></div>
+
+  <div class="things-footer">
+    <div class="things-footer-text">
+      12 тезисов / Дубликатов не обнаружено<br>
+      И это лишь малая часть
+    </div>
+    <button class="btn-continue" id="btnContinueThings">Продолжить →</button>
+  </div>
+</section>
+
+<!-- ЭКРАН АРХИВ РАССЛЕДОВАНИЯ -->
+<section class="screen screen-scroll" id="screen-board">
+  <header class="topbar">
+    <span class="topbar-left">05/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <div class="board-header">
+    <div class="board-case">дело №2026</div>
+    <h2 class="board-title">Архив расследования</h2>
+    <div class="board-subtitle">материалы / улики / фрагменты</div>
+  </div>
+
+  <div class="board-canvas" id="boardCanvas">
+<div class="board-item board-photo" style="top:40px;left:4%;width:52%;transform:rotate(-3deg);"><img src="img/board/coffee.jpg" alt=""></div>
+<div class="board-item board-note" style="top:100px;left:64%;width:30%;transform:rotate(4.5deg);"><div class="board-note-text">место преступления:<br>три часа разговоров</div></div>
+<div class="board-item board-photo" style="top:330px;left:44%;width:52%;transform:rotate(3deg);"><img src="img/board/road.jpg" alt=""></div>
+<div class="board-item board-note" style="top:390px;left:6%;width:30%;transform:rotate(-4.5deg);"><div class="board-note-text">«поехали?»</div></div>
+<div class="board-item board-photo" style="top:620px;left:4%;width:52%;transform:rotate(-3deg);"><img src="img/board/blanket.jpg" alt=""></div>
+<div class="board-item board-note" style="top:680px;left:64%;width:30%;transform:rotate(4.5deg);"><div class="board-note-text">штаб<br>на выходные</div></div>
+<div class="board-item board-photo" style="top:910px;left:44%;width:52%;transform:rotate(2deg);"><img src="img/board/sunset.jpg" alt=""></div>
+<div class="board-item board-note" style="top:970px;left:6%;width:30%;transform:rotate(-3.0deg);"><div class="board-note-text">даже он<br>остановился</div></div>
+<div class="board-item board-photo board-censored" style="top:1200px;left:4%;width:52%;transform:rotate(-2deg);"><img src="img/board/cat.jpg" alt=""><div class="censor-plate">CENSORED<br>(тап)</div></div>
+<div class="board-item board-note" style="top:1260px;left:64%;width:30%;transform:rotate(3.0deg);"><div class="board-note-text">главный<br>в доме</div></div>
+<div class="board-item board-photo" style="top:1490px;left:44%;width:52%;transform:rotate(-3deg);"><img src="img/board/garland.jpg" alt=""></div>
+<div class="board-item board-note" style="top:1550px;left:6%;width:30%;transform:rotate(4.5deg);"><div class="board-note-text">настроение<br>на месте</div></div>
+  </div>
+
+  <div class="board-footer">
+    <div class="board-footer-text">материалы продолжают поступать...</div>
+    <button class="btn-continue show" id="btnContinueBoard">Продолжить →</button>
+  </div>
+</section>
+
+<!-- ЭКРАН ПИСЬМО -->
+<section class="screen" id="screen-letter">
+  <header class="topbar">
+    <span class="topbar-left">06/06</span>
+    <span class="topbar-right">system online</span>
+  </header>
+
+  <div class="letter-content">
+    <p class="letter-line letter-line-first">Дима, с Новым годом!</p>
+    <p class="letter-line letter-space-before">Это был длинный год. Ты много тащил на себе и почти не жаловался. Я это видела.</p>
+    <p class="letter-line">Спасибо, что с тобой надёжно, смешно и можно не притворяться.</p>
+    <p class="letter-line">В новом году желаю тебе высыпаться, гордиться собой и получать не только задачи, но и радость.</p>
+    <p class="letter-line">А я рядом. Всегда.</p>
+    <p class="letter-line letter-space-before">С Новым годом.</p>
+    <div class="letter-sign-block"><p class="letter-sign-line">— Твой человек</p><p class="letter-sign-line">31.12.2026</p></div>
+    <p class="letter-tbc">Дело не закрыто. Продолжение в 2027</p>
+    <div class="order-block">
+      <p>Это демо: Дима и все улики выдуманы.<br>Сделаю такой сайт про вашего человека.</p>
+      <a class="order-btn" href="https://t.me/meandmoir" target="_blank" rel="noopener">Хочу такой же</a>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
